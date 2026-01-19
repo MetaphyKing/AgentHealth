@@ -1,0 +1,179 @@
+=================================================================
+AGENTHEALTH CHEAT SHEET - Quick Reference
+=================================================================
+
+INSTALLATION
+-----------
+No installation required! Just run agenthealth.py
+
+BASIC COMMANDS
+--------------
+# Send heartbeat
+python agenthealth.py heartbeat FORGE active "Task name" "50%" sess_123
+
+# Start session
+python agenthealth.py start-session FORGE sess_123 tool_creation
+
+# End session (success)
+python agenthealth.py end-session sess_123 true 0.50 5000 10
+#                                    ^       ^    ^    ^     ^
+#                                    success cost tokens tools
+
+# Check health
+python agenthealth.py check-health
+
+# View alerts
+python agenthealth.py alerts
+
+# Show active sessions
+python agenthealth.py active
+
+# Agent stats
+python agenthealth.py stats FORGE
+
+# System stats
+python agenthealth.py system
+
+# Efficiency report
+python agenthealth.py efficiency
+
+PYTHON API
+----------
+from agenthealth import AgentHealth
+
+# Initialize
+health = AgentHealth()
+
+# Heartbeat
+health.send_heartbeat('FORGE', 'active', 'Building tool', '75%', 'sess_123')
+
+# Session tracking
+health.start_session('FORGE', 'sess_123', 'tool_creation')
+health.end_session('sess_123', success=True, cost=0.50, tokens_used=5000, tools_called=10)
+
+# Health checks
+alerts = health.check_health()
+for alert in alerts:
+    print(f"[{alert.severity}] {alert.agent_name}: {alert.message}")
+
+# Statistics
+stats = health.get_agent_stats('FORGE')
+print(f"Success rate: {stats['success_rate']:.1%}")
+print(f"Cost/success: ${stats['cost_per_success']:.2f}")
+
+# Active sessions
+active = health.get_active_sessions()
+for session in active:
+    print(f"{session['agent_name']}: {session['duration_minutes']:.1f} min")
+
+# History
+history = health.get_session_history('FORGE', limit=10)
+
+# System stats
+sys_stats = health.get_system_stats()
+
+# Efficiency report
+efficiency = health.get_efficiency_report()
+
+AGENT STATUS VALUES
+-------------------
+- 'active'  : Agent working on task
+- 'idle'    : Agent waiting for work
+- 'stuck'   : Agent appears hung
+- 'error'   : Agent encountered error
+
+ALERT TYPES
+-----------
+- 'stuck_session'    : Session running > 30 min
+- 'repeated_failure' : 3+ failures in last 10 sessions
+- 'no_heartbeat'     : No heartbeat for 10+ min
+
+ALERT SEVERITY
+--------------
+- 'warning'  : Monitor situation
+- 'critical' : Immediate action required
+
+DATABASE
+--------
+Default location: ~/.agenthealth.db
+Custom location: AgentHealth(db_path='/path/to/db')
+
+EFFICIENCY SCORE
+----------------
+0-100 score based on:
+- 50% success rate
+- 30% speed (faster = better)
+- 20% cost (cheaper = better)
+
+Interpretation:
+  80-100: Excellent
+  60-80:  Good
+  40-60:  Fair
+  < 40:   Poor (investigate)
+
+INTEGRATION EXAMPLES
+--------------------
+# With SynapseLink
+from synapselink import quick_send
+alerts = health.check_health()
+if any(a.severity == 'critical' for a in alerts):
+    quick_send('LOGAN', 'Critical Alert', '...', priority='HIGH')
+
+# Dashboard loop
+while True:
+    active = health.get_active_sessions()
+    alerts = health.get_alerts()
+    # ... display ...
+    time.sleep(60)
+
+# Wrap agent work
+session_id = 'sess_' + str(int(time.time()))
+health.start_session('FORGE', session_id, 'task_type')
+try:
+    # ... do work ...
+    health.end_session(session_id, success=True, cost=0.50)
+except Exception as e:
+    health.end_session(session_id, success=False, error_message=str(e))
+
+COMMON PATTERNS
+---------------
+# Check if agent is healthy
+last_hb = health.get_last_heartbeat('FORGE')
+if last_hb and (time.time() - last_hb.timestamp) > 600:
+    print("FORGE hasn't reported in 10+ minutes!")
+
+# Find most efficient agent
+efficiency = health.get_efficiency_report()
+best = max(efficiency.items(), key=lambda x: x[1]['efficiency_score'])
+print(f"Most efficient: {best[0]} ({best[1]['efficiency_score']:.1f}/100)")
+
+# Cost analysis
+stats = health.get_agent_stats('FORGE')
+print(f"Total spent: ${stats['total_cost']:.2f}")
+print(f"Avg cost/session: ${stats['total_cost'] / stats['total_sessions']:.2f}")
+
+# Acknowledge all alerts
+for alert in health.get_alerts():
+    health.acknowledge_alert(alert['id'])
+
+TESTING
+-------
+python test_agenthealth.py
+# Should see: Ran 21 tests in ~1s OK
+
+FILES
+-----
+agenthealth.py          - Main module
+test_agenthealth.py     - Test suite
+README.md               - Full documentation
+EXAMPLES.md             - 10 detailed examples
+CHEAT_SHEET.txt         - This file
+LICENSE                 - MIT License
+
+SUPPORT
+-------
+GitHub: https://github.com/DonkRonk17/AgentHealth
+Issues: https://github.com/DonkRonk17/AgentHealth/issues
+Author: Logan Smith (DonkRonk17)
+
+=================================================================
