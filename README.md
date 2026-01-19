@@ -1,3 +1,5 @@
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/4ea19e34-f3ff-45fe-a145-fff5bfac05e4" />
+
 # AgentHealth v1.0
 
 **Monitor Team Brain system health - detect stuck agents, track efficiency, prevent failures.**
@@ -443,6 +445,9 @@ See `EXAMPLES.md` for 10 detailed real-world examples including:
 See `CHEAT_SHEET.txt` for quick reference guide.
 
 ---
+
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/feb494ea-09c3-451e-aa17-22b4178e2ab2" />
+
 
 ## 🤝 **Team Brain Integration**
 
