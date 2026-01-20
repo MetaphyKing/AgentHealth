@@ -1,0 +1,17 @@
+# AgentHealth v1.0 - Requirements
+# ================================
+# No external dependencies required!
+# This tool uses only Python standard library.
+#
+# Python Version: 3.8+
+#
+# Built-in modules used:
+# - sqlite3 (database persistence)
+# - json (data serialization)
+# - datetime (timestamps)
+# - pathlib (cross-platform paths)
+# - argparse (CLI interface)
+# - dataclasses (data structures)
+# - typing (type hints)
+#
+# Zero dependencies = easy deployment, no version conflicts, maximum compatibility.
